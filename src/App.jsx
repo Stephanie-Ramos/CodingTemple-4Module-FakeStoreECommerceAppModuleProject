@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
+import NavigationBar from "./components/Navbar";
 import Home from "./pages/Home";
 import Products from "./pages/Products";
 import ProductDetails from "./pages/ProductDetails";
@@ -12,6 +12,9 @@ function App() {
     // Tells React that this application will have multiple pages. 
     <BrowserRouter>
       {/* Traffic Controller: Decides which page to display based on the URL */}
+      
+      <NavigationBar />
+
       <Routes>
 
         <Route path="/" element={<Home />} />
@@ -28,6 +31,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
 
       </Routes>
+      
     </BrowserRouter>
   );
 }
