@@ -32,6 +32,15 @@ function ProductCard({ product }) {
           View Details
         </Button>
 
+        <Button
+          as={Link}
+          to={`/edit/${product.id}`}
+          variant="warning"
+          className="ms-2"
+        >
+          Edit
+        </Button>
+
       </Card.Body>
 
     </Card>
