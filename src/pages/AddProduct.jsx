@@ -1,10 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
-
-import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
 import Container from "react-bootstrap/Container";
+import ProductForm from "../components/ProductForm";
 
 function AddProduct() {
 
@@ -18,18 +16,6 @@ function AddProduct() {
     category: "",
     image: ""
   });
-
-  // Handling Input Changes
-  function handleChange(event) {
-
-    setProduct({
-      // The Spread Operator: keep everything already exists. 
-      ...product,
-      [event.target.name]: event.target.value
-    });
-
-  }
-
 
   function handleSubmit(event) {
 
@@ -59,100 +45,12 @@ function AddProduct() {
     <Container className="mt-4">
 
       <h1>Add Product</h1>
-
-
-      <Form onSubmit={handleSubmit}>
-
-
-        <Form.Group className="mb-3">
-
-          <Form.Label>
-            Title
-          </Form.Label>
-
-          <Form.Control
-            name="title"
-            value={product.title}
-            onChange={handleChange}
-          />
-
-        </Form.Group>
-
-
-
-        <Form.Group className="mb-3">
-
-          <Form.Label>
-            Price
-          </Form.Label>
-
-          <Form.Control
-            name="price"
-            value={product.price}
-            onChange={handleChange}
-          />
-
-        </Form.Group>
-
-
-
-        <Form.Group className="mb-3">
-
-          <Form.Label>
-            Description
-          </Form.Label>
-
-          <Form.Control
-            name="description"
-            value={product.description}
-            onChange={handleChange}
-          />
-
-        </Form.Group>
-
-
-
-        <Form.Group className="mb-3">
-
-          <Form.Label>
-            Category
-          </Form.Label>
-
-          <Form.Control
-            name="category"
-            value={product.category}
-            onChange={handleChange}
-          />
-
-        </Form.Group>
-
-
-
-        <Form.Group className="mb-3">
-
-          <Form.Label>
-            Image URL
-          </Form.Label>
-
-          <Form.Control
-            name="image"
-            value={product.image}
-            onChange={handleChange}
-          />
-
-        </Form.Group>
-
-
-
-        <Button type="submit">
-          Add Product
-        </Button>
-
-
-      </Form>
-
+      <ProductForm
+        product={product}
+        setProduct={setProduct}
+        handleSubmit={handleSubmit}
+      />
     </Container>
-
   );
 }
 
