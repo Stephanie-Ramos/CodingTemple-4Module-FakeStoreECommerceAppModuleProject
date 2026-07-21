@@ -3,7 +3,7 @@ import Button from "react-bootstrap/Button";
 import { Link } from "react-router-dom";
 
 // This recieves information from another component: Give me one product, and I will display it. 
-function ProductCard({ product }) {
+function ProductCard({ product, onDelete }) {
 
   return (
     <Card style={{ width: "18rem" }}>
@@ -39,6 +39,14 @@ function ProductCard({ product }) {
           className="ms-2"
         >
           Edit
+        </Button>
+
+        <Button
+          variant="danger"
+          className="ms-2"
+          onClick={() => onDelete(product.id)}
+        >
+          Delete
         </Button>
 
       </Card.Body>

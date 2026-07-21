@@ -21,15 +21,36 @@ function Products() {
     
   }, []); 
 
+function handleDelete(id) {
+
+  if (!window.confirm("Are you sure you want to delete this product?")) {
+    return;
+  }
+
+  api.delete(`/products/${id}`)
+    .then(() => {
+      // creates a new array and updates the screen immediately
+      setProducts(products.filter((product) => product.id !== id));
+
+    })
+    .catch((error) => {
+
+      console.log(error);
+
+    });
+
+}
+
 return (
   <div>
     <h1>Products</h1>
     <div className="d-flex flex-wrap gap-4">
 
       {products.map((product) => (
-        <ProductCard 
+        <ProductCard
           key={product.id}
           product={product}
+          onDelete={handleDelete}
         />
       ))}
     </div>
