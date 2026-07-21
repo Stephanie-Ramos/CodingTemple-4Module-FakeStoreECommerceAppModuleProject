@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import api from "../services/api";
 import Card from "react-bootstrap/Card";
 import Container from "react-bootstrap/Container";
+import Spinner from "react-bootstrap/Spinner";
 
 function ProductDetails() {
 
@@ -27,8 +28,14 @@ function ProductDetails() {
 
   // Loading Check. This prevents errors. 
   // if the product is not null:
+  // replace loading with a spinner
   if (!product) {
-    return <h2>Loading...</h2>;
+    return (
+      <div className="text-center mt-5">
+        <Spinner animation="border" />
+        <p className="mt-2">Loading product...</p>
+      </div>
+    );
   }
 
 
