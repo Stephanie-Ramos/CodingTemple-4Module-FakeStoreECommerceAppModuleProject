@@ -7,6 +7,14 @@ import AddProduct from "./pages/AddProduct";
 import EditProduct from "./pages/EditProduct";
 import NotFound from "./pages/NotFound";
 
+// App.jsx serves as the main component of the React application and 
+// defines the application's routing using React Router. It wraps the 
+// app in BrowserRouter, displays the navigation bar on every page, 
+// and uses Routes and Route to render the appropriate page component 
+// based on the current URL, including dynamic routes for viewing and 
+// editing individual products and a fallback NotFound page for 
+// invalid URLs.
+
 function App() {
   return (
     // Tells React that this application will have multiple pages. 
