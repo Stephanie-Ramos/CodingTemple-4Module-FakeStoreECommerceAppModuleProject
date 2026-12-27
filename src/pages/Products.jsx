@@ -30,20 +30,31 @@ function Products() {
 
   // when the Products page opens, fetch the products
   useEffect(() => {
-
-    // this sends: GET https://fakestoreapi.com/products
+    // Retrieve products from FakeStoreAPI
     api.get("/products")
-
-      // The API sends back JSON data.
       .then((response) => {
-        setProducts(response.data);
+
+        // Get products saved in localStorage
+        const savedProducts =
+          JSON.parse(localStorage.getItem("localProducts")) || [];
+
+        // Combine API products with locally saved products
+        const allProducts = [
+          ...response.data,
+          ...savedProducts
+        ];
+
+        // Update the products displayed on the page
+        setProducts(allProducts);
       })
-      // Runs if the API request fails: No internet connection, API unavailable, Incorrect URL
+
+      // Handle API errors
       .catch((error) => {
         console.log(error);
         setError("Unable to load products. Please try again later.");
       })
-      // Runs whether the request succeeds or fails.
+
+      // Stop loading regardless of success or failure
       .finally(() => {
         setLoading(false);
       });
