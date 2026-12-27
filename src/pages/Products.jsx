@@ -62,26 +62,56 @@ function Products() {
 
 
   function handleDelete(id) {
-    // Confirmation Message
+    // Ask the user to confirm deletion
     if (!window.confirm("Are you sure you want to delete this product?")) {
       return;
     }
-    // DELETE API Request
+
+    // Check whether the product exists in localStorage
+    const savedProducts =
+      JSON.parse(localStorage.getItem("localProducts")) || [];
+
+    const isLocalProduct = savedProducts.some(
+      (product) => product.id === id
+    );
+
+    // If the product was saved locally
+    if (isLocalProduct) {
+
+      // Remove the product from localStorage
+      const updatedProducts = savedProducts.filter(
+        (product) => product.id !== id
+      );
+
+      localStorage.setItem(
+        "localProducts",
+        JSON.stringify(updatedProducts)
+      );
+
+      // Remove the product from the displayed list
+      setProducts((currentProducts) =>
+        currentProducts.filter((product) => product.id !== id)
+      );
+
+      return;
+    }
+
+    // If the product came from FakeStoreAPI, send a DELETE request
     api.delete(`/products/${id}`)
-      // Successful Delete
       .then(() => {
-        // creates a new array and updates the screen immediately
-        setProducts(
-          products.filter((product) => product.id !== id)
+
+        // Remove the product from the displayed list
+        setProducts((currentProducts) =>
+          currentProducts.filter((product) => product.id !== id)
         );
+
       })
-      // Handles delete failures
       .catch((error) => {
         console.log(error);
-        setError("Unable to delete product.");
+        setError("Unable to delete product. Please try again.");
       });
-
   }
+  
   // Checks if products are still loading 
   if (loading) {
     return (
