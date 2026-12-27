@@ -44,11 +44,30 @@ function AddProduct() {
     setSubmitting(true);
 
     try {
-      // Send POST request to FakeStore API
       const response = await api.post("/products", product);
+
+      // Create a local product with a unique ID
+      const newProduct = {
+        ...product,
+        id: Date.now()
+      };
+
+      // Retrieve previously saved products
+      const savedProducts =
+        JSON.parse(localStorage.getItem("localProducts")) || [];
+
+      // Add the new product to the saved products
+      const updatedProducts = [...savedProducts, newProduct];
+
+      // Save the updated products in localStorage
+      localStorage.setItem(
+        "localProducts",
+        JSON.stringify(updatedProducts)
+      );
 
       // Display API response in console
       console.log("Product added:", response.data);
+      console.log("Product saved locally:", newProduct);
 
       // Redirect to Products page
       navigate("/products");
