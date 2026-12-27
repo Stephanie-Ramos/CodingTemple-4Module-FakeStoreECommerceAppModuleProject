@@ -5,6 +5,8 @@ import { useNavigate } from "react-router-dom";
 // Allows this component to communicate with FakeStore API.
 import api from "../services/api";
 import Container from "react-bootstrap/Container";
+import Alert from "react-bootstrap/Alert";
+import Spinner from "react-bootstrap/Spinner";
 import ProductForm from "../components/ProductForm";
 
 function AddProduct() {
@@ -20,36 +22,76 @@ function AddProduct() {
     image: ""
   });
 
-  // Creates a function that runs when the user submits the form.
-  function handleSubmit(event) {
-    // Normally, HTML forms refresh the page after submission. This line prevents the refresh.
+  // Track the submission status
+  const [submitting, setSubmitting] = useState(false);
+
+  // Store error messages
+  const [error, setError] = useState("");
+
+  // Handle form submission 
+  async function handleSubmit(event) {
     event.preventDefault();
 
-    // POST Request: This is equivalent to POST linking to products
-    api.post("/products", product)
-      // Handle Successful Response
-      .then((response) => {
-        // Prints the API response in the browser console.
-        console.log(response.data);
+    // Prevent duplicate submissions
+    if (submitting) {
+      return;
+    }
 
-        // Redirect user: takes the user back to the products page After successfully adding a product:
-        navigate("/products");
+    // Clear previous errors 
+    setError("");
 
-      })
-      // Handle Errors
-      .catch((error) => {
+    // Start loading 
+    setSubmitting(true);
 
-        console.log(error);
+    try {
+      // Send POST request to FakeStore API
+      const response = await api.post("/products", product);
 
-      });
+      // Display API response in console
+      console.log("Product added:", response.data);
 
+      // Redirect to Products page
+      navigate("/products");
+
+    } catch (error) {
+      // Log error for debugging 
+      console.error("Error adding product:", error);
+
+      // Display error to the user
+      setError(
+        "Unable to add product. Please try again later."
+      );
+    } finally {
+
+      // Stop loading regardless of success or failure
+      setSubmitting(false);
+    }
   }
-
 
   return (
     // Bootstrap Container: Creates a responsive page container.
     <Container className="mt-4">
-      <h1>Add Product</h1>
+      <h1 className="mb-4">Add Product</h1>
+
+      {/* Display error message */}
+      {error && (
+        <Alert variant="danger">
+          {error}
+        </Alert>
+      )}
+
+      {/* Display loading message */}
+      {submitting && (
+        <Alert variant="info">
+          <Spinner
+            animation="border"
+            size="sm"
+            className="me-2"
+          />
+          Adding product...
+        </Alert>
+      )}
+      
       {/* Reusable Product Form */}
       <ProductForm
         // Pass Product Data
