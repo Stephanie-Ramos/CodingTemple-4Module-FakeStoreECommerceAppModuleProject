@@ -61,7 +61,23 @@ function EditProduct() {
           return;
         }
 
-        // If not local, retrieve from FakeStoreAPI
+        // Check whether an original API product was previously edited
+        const updatedProducts =
+          JSON.parse(localStorage.getItem("updatedProducts")) || [];
+
+        const updatedProduct = updatedProducts.find(
+          (item) => String(item.id) === id
+        );
+
+        // If an updated version exists, use it
+        if (updatedProduct) {
+          if (isMounted) {
+            setProduct(updatedProduct);
+          }
+          return;
+        }
+
+        // Otherwise, retrieve the original product from FakeStoreAPI
         const response = await api.get(`/products/${id}`);
 
         if (isMounted) {
@@ -127,6 +143,30 @@ function EditProduct() {
         const response = await api.put(`/products/${id}`, product);
 
         console.log("Product updated:", response.data);
+
+        // Retrieve previously edited API products
+        const updatedProducts =
+          JSON.parse(localStorage.getItem("updatedProducts")) || [];
+
+        // Create the updated product
+        const updatedProduct = {
+          ...product,
+          id: Number(id)
+        };
+
+        // Replace the existing saved version or add a new one
+        const updatedList = [
+          ...updatedProducts.filter(
+            (item) => String(item.id) !== id
+          ),
+          updatedProduct
+        ];
+
+        // Save the updated product information
+        localStorage.setItem(
+          "updatedProducts",
+          JSON.stringify(updatedList)
+        );
       }
 
       setSuccess("Product updated successfully!");

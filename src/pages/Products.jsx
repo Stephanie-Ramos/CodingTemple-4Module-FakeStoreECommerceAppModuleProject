@@ -28,37 +28,51 @@ function Products() {
   const [error, setError] = useState("");
 
 
-  // when the Products page opens, fetch the products
-  useEffect(() => {
-    // Retrieve products from FakeStoreAPI
-    api.get("/products")
-      .then((response) => {
+  
+useEffect(() => {
+  // Retrieve products from FakeStoreAPI
+  api.get("/products")
+    .then((response) => {
 
-        // Get products saved in localStorage
-        const savedProducts =
-          JSON.parse(localStorage.getItem("localProducts")) || [];
+      // Retrieve newly added products
+      const savedProducts =
+        JSON.parse(localStorage.getItem("localProducts")) || [];
 
-        // Combine API products with locally saved products
-        const allProducts = [
-          ...response.data,
-          ...savedProducts
-        ];
+      // Retrieve previously edited API products
+      const updatedProducts =
+        JSON.parse(localStorage.getItem("updatedProducts")) || [];
 
-        // Update the products displayed on the page
-        setProducts(allProducts);
-      })
+      // Apply saved edits to original API products
+      const mergedApiProducts = response.data.map((product) => {
+        const updatedProduct = updatedProducts.find(
+          (item) => item.id === product.id
+        );
 
-      // Handle API errors
-      .catch((error) => {
-        console.log(error);
-        setError("Unable to load products. Please try again later.");
-      })
-
-      // Stop loading regardless of success or failure
-      .finally(() => {
-        setLoading(false);
+        return updatedProduct
+          ? { ...product, ...updatedProduct }
+          : product;
       });
-  }, []);
+
+      // Combine API products with locally added products
+      const allProducts = [
+        ...mergedApiProducts,
+        ...savedProducts
+      ];
+
+      // Update the displayed product list
+      setProducts(allProducts);
+    })
+
+    .catch((error) => {
+      console.log(error);
+      setError("Unable to load products. Please try again later.");
+    })
+
+    .finally(() => {
+      setLoading(false);
+    });
+
+}, []);
 
 
   function handleDelete(id) {
