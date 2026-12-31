@@ -41,11 +41,22 @@ useEffect(() => {
       // Retrieve previously edited API products
       const updatedProducts =
         JSON.parse(localStorage.getItem("updatedProducts")) || [];
+      
+      const deletedProductIds =
+        JSON.parse(localStorage.getItem("deletedProductIds")) || [];
+
+      // Exclude API products that were previously deleted.
+      const activeApiProducts = response.data.filter(
+        (product) =>
+          !deletedProductIds.some(
+            (deletedId) => String(deletedId) === String(product.id)
+          )
+      );
 
       // Apply saved edits to original API products
       const mergedApiProducts = response.data.map((product) => {
         const updatedProduct = updatedProducts.find(
-          (item) => item.id === product.id
+          (item) => String(item.id) === String(product.id)
         );
 
         return updatedProduct
