@@ -119,6 +119,7 @@ function AddProduct() {
         setProduct={setProduct}
         // Pass Submit Function
         handleSubmit={handleSubmit}
+        isSubmitting={submitting}
       />
     </Container>
   );

@@ -1,20 +1,22 @@
+
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
+import Spinner from "react-bootstrap/Spinner";
 
-function ProductForm({ product, setProduct, handleSubmit }) {
-
-
+function ProductForm({
+  product,
+  setProduct,
+  handleSubmit,
+  isSubmitting = false
+}) {
   function handleChange(event) {
-
     setProduct({
       ...product,
       [event.target.name]: event.target.value
     });
-
   }
 
   return (
-
     <Form onSubmit={handleSubmit}>
       <Form.Group className="mb-3">
         <Form.Label>Title</Form.Label>
@@ -68,8 +70,19 @@ function ProductForm({ product, setProduct, handleSubmit }) {
         />
       </Form.Group>
 
-      <Button type="submit">
-        Submit Product
+      <Button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? (
+          <>
+            <Spinner
+              animation="border"
+              size="sm"
+              className="me-2"
+            />
+            Saving...
+          </>
+        ) : (
+          "Submit Product"
+        )}
       </Button>
     </Form>
   );
